@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Image Gallery</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+      }
+
+      .gallery {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 10px;
+        padding: 20px;
+      }
+
+      .gallery img {
+        width: 150px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .gallery img:hover {
+        transform: scale(1.05);
+      }
+
+      .lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        display: none;
+        background: rgba(0, 0, 0, 0.8);
+        justify-content: center;
+        align-items: center;
+        z-index: 1000;
+      }
+
+      .lightbox img {
+        max-width: 90%;
+        max-height: 80%;
+      }
+
+      .lightbox:target {
+        display: flex;
+      }
+
+      .close {
+        position: absolute;
+        top: 20px;
+        right: 40px;
+        font-size: 2rem;
+        color: white;
+        text-decoration: none;
+      }
+      .slideshow-btn {
+        display: inline-block;
+        padding: 10px 20px;
+        background: #4caf50;
+        color: white;
+        text-decoration: none;
+        border-radius: 8px;
+        transition: background 0.3s;
+      }
+
+      .slideshow-btn:hover {
+        background: #45a049;
+      }
+    </style>
+  </head>
+  <body>
+    <h2 style="text-align: center">Image Gallery</h2>
+
+    <div class="gallery">
+      <a href="#img1"><img src="char1.jpg" alt="Thumb 1" /></a>
+      <a href="#img2"><img src="char2.jpg" alt="Thumb 2" /></a>
+      <a href="#img3"><img src="char3.jpg" alt="Thumb 3" /></a>
+    </div>
+     <a href="slideshow.html" class="slideshow-btn">View Slideshow</a>
+    <div id="img1" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <img src="char1.jpg" />
+    </div>
+    <div id="img2" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <img src="char2.jpg" />
+    </div>
+    <div id="img3" class="lightbox">
+      <a href="#" class="close">&times;</a>
+      <img src="char3.jpg" />
+    </div>
+  </body>
+</html>
